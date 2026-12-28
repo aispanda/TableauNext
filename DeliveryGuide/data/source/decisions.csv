@@ -1,0 +1,6 @@
+id,statement,owner,date,status,authority
+DEC-001,The fictional company for this run is Velmora Home Goods. No real client or legacy company name is used.,Owner,2026-12-28,Accepted,Owner decision
+DEC-002,This run uses release latest for product Tableau Next.,Owner,2026-12-28,Accepted,Owner decision
+DEC-003,"Source mode is official-docs-only: sources are limited to official documentation on the allowed domains, and every capability must cite an opened page.",Owner,2026-12-28,Accepted,Owner decision
+DEC-004,"Allowed source domains are help.salesforce.com, developer.salesforce.com, trailhead.salesforce.com, architect.salesforce.com and salesforce.com (product and release notes pages only), plus help.tableau.com added for this run.",Owner,2026-12-28,Accepted,Owner decision
+DEC-005,All eleven starting areas for S1 have at least one active official source row: setup and licenses; permissions and access; Data Cloud data and connections; semantic models; workspaces and assets; visualizations; dashboards; metrics; Concierge or agent analytics; sharing and embedding; REST API and developer. No starting area is out of scope at S1.,Owner,2026-12-28,Accepted,Owner decision

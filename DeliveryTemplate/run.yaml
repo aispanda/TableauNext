@@ -1,0 +1,26 @@
+# Run config. Fill every TODO before S1.
+# Allowed sourceMode values: official-docs-only | sheets
+runId: TN-RUN-1
+product: Tableau Next
+release: latest
+# Company rule: fictional name only; never a real client or legacy name.
+company: Velmora Home Goods
+sandbox:
+  # Licence names per SRC-002 (Tableau Next Permission Sets and Licenses), linked from the SRC-001 setup guide.
+  licenses:
+    - Tableau Next Creator
+    - Tableau Next Consumer
+  features:
+    - Data Cloud
+    - Tableau Next
+sourceMode: official-docs-only
+# Used only when sourceMode is sheets. List sheet ids and tabs.
+sourceSheets: []
+allowedSourceDomains:
+  - help.salesforce.com
+  - developer.salesforce.com
+  - trailhead.salesforce.com
+  - architect.salesforce.com
+  - salesforce.com   # product and release notes pages only, not blog or partner posts
+  - help.tableau.com
+status: DRAFT
