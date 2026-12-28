@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project-local files (aligned with B2B-Commerce reference)
+.DS_Store
+build-spec/runs/
+DeliveryGuide/build-spec/runs/
+data/denylist.local.txt
+node_modules/
+.venv/
