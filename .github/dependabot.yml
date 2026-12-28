@@ -7,3 +7,10 @@ updates:
     groups:
       actions:
         patterns: ['*']
+  - package-ecosystem: npm
+    directory: /tools/page-gate
+    schedule:
+      interval: weekly
+    groups:
+      page-gate:
+        patterns: ['*']
