@@ -29,7 +29,7 @@ EXPECTED_HEADERS = {
     "journey-steps.csv": ["journeyId", "stepNo", "stageId", "storyId", "acId", "personaId", "handoff"],
     "journeys.csv": ["id", "name", "personaId", "narrative", "storyIds", "demoScenario"],
     "kpis.csv": ["id", "name", "successFactor", "measures", "formula", "guardrail", "dataSource", "stageIds", "dashboardId", "sourceIds", "baseline", "target", "evidenceStatus", "verificationStatus"],
-    "personas.csv": ["id", "name", "role", "goals", "challenges"],
+    "personas.csv": ["id", "name", "role", "goals", "challenges", "businessQuestions"],
     "sources.csv": ["id", "title", "url", "versionOrState", "lastChecked", "supports", "limits", "category", "useFor", "topics", "authorityTier", "status"],
     "stages.csv": ["id", "name", "narrative", "primaryPersonaIds"],
     "stories.csv": ["id", "title", "stageId", "capabilityIds", "screenIds", "personaId", "asA", "iWant", "soThat", "scope", "outOfScope", "route", "requirementSource", "applicability", "evidenceStatus", "verificationStatus", "status"],
@@ -64,6 +64,7 @@ REQUIRED_DOMAINS = [
     "architect.salesforce.com",
     "salesforce.com",
 ]
+BARE_HOST_RE = re.compile(r"^(?=.{1,253}$)(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$")
 
 # Same assembled fragments as DeliveryGuide/validate_guide.py, kept self contained for new repos.
 _FORBIDDEN_PARTS = (
@@ -161,9 +162,14 @@ def main() -> int:
     check(isinstance(run.get("sourceSheets"), list), "run.yaml sourceSheets is a list")
     if run.get("sourceMode") == "sheets":
         check(bool(run.get("sourceSheets")), "run.yaml sourceSheets filled when sourceMode is sheets")
-    domains = run.get("allowedSourceDomains") if isinstance(run.get("allowedSourceDomains"), list) else []
-    for domain in REQUIRED_DOMAINS:
-        check(domain in domains, f"run.yaml allowed domain present: {domain}")
+    domains = run.get("allowedSourceDomains")
+    check(isinstance(domains, list) and bool(domains), "run.yaml allowedSourceDomains is a non-empty list")
+    domain_list = domains if isinstance(domains, list) else []
+    for domain in domain_list:
+        check(isinstance(domain, str) and bool(BARE_HOST_RE.fullmatch(domain)), f"run.yaml allowed domain is a bare host name: {domain}")
+    if run.get("runId") == "TODO":
+        for domain in REQUIRED_DOMAINS:
+            check(domain in domain_list, f"run.yaml allowed domain present: {domain}")
 
     # pipeline.yaml.
     pipe: dict = {}
@@ -216,7 +222,7 @@ def main() -> int:
                 with src.open(encoding="utf-8", newline="") as handle:
                     src_rows = list(csv.reader(handle))
                 source_header = src_rows[0] if src_rows else None
-            expected = source_header if source_header is not None else fallback
+            expected = (source_header + [c for c in fallback if c not in source_header]) if source_header is not None else fallback
             origin = "reference DeliveryGuide source CSV" if source_header is not None else "brief header list"
             check(header == expected, f"{name} header matches {origin}")
         data_rows = rows[1:]
@@ -266,6 +272,7 @@ def main() -> int:
 
     check(all(bool(split_semicolon(r.get("primaryPersonaIds"))) for r in stage_rows), "stages template EXAMPLE row has primaryPersonaIds")
     check(all((r.get("goals") or "").strip() and (r.get("challenges") or "").strip() for r in persona_rows), "personas template EXAMPLE row has goals and challenges")
+    check(all((r.get("businessQuestions") or "").strip() for r in persona_rows), "personas template EXAMPLE row has businessQuestions")
     check(all((r.get("demoScenario") or "").strip() for r in journey_rows), "journeys template EXAMPLE row has demoScenario")
     open_decisions = [r for r in decision_rows if (r.get("status") or "").strip().lower() in ("open", "pending", "proposed")]
     check(all((r.get("owner") or "").strip() == "Owner (TBC)" for r in open_decisions), "open decisions template rows use owner Owner (TBC)")
