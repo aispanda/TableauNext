@@ -4,7 +4,7 @@ runId: TN-RUN-1
 product: Tableau Next
 release: latest
 # Company rule: fictional name only; never a real client or legacy name.
-company: Velmora Home Goods
+company: ABC Med
 sandbox:
   # Licence names per SRC-002 (Tableau Next Permission Sets and Licenses), linked from the SRC-001 setup guide.
   licenses:
